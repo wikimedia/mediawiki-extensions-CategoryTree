@@ -59,7 +59,7 @@ class Hooks implements
 	CategoryViewer__doCategoryQueryHook,
 	CategoryViewerGenerateLinkHook
 {
-	private const PARSE_SOURCE = 'categorytree';
+	private const string PARSE_SOURCE = 'categorytree';
 
 	public function __construct(
 		private readonly CategoryCache $categoryCache,
@@ -84,12 +84,8 @@ class Hooks implements
 	/**
 	 * Entry point for the {{#categorytree}} tag parser function.
 	 * This is a wrapper around Hooks::parserHook
-	 * @param Parser $parser
-	 * @param string $cat
-	 * @param string ...$params
-	 * @return array|string
 	 */
-	public function parserFunction( Parser $parser, string $cat, string ...$params ) {
+	private function parserFunction( Parser $parser, string $cat, string ...$params ): array {
 		// The first user-supplied parameter is the category name.
 		// On `{{#categorytree:}}` $cat is ''.
 
@@ -115,7 +111,6 @@ class Hooks implements
 
 	/**
 	 * Obtain a category sidebar link based on config
-	 * @return string|null of link
 	 */
 	private function getCategorySidebarBox(): ?string {
 		if ( !$this->config->get( 'CategoryTreeSidebarRoot' ) ) {
@@ -160,12 +155,8 @@ class Hooks implements
 	/**
 	 * Entry point for the <categorytree> tag parser hook.
 	 * This loads CategoryTree and calls CategoryTree::getTag()
-	 * @param string|null $cat
-	 * @param array $argv
-	 * @param Parser|null $parser
-	 * @return string
 	 */
-	public function parserHook(
+	private function parserHook(
 		?string $cat,
 		array $argv,
 		?Parser $parser = null
@@ -205,13 +196,6 @@ class Hooks implements
 		return $html;
 	}
 
-	/**
-	 * OutputPageRenderCategoryLink hook
-	 * @param OutputPage $outputPage
-	 * @param ProperPageIdentity $categoryTitle
-	 * @param string $text
-	 * @param ?string &$link
-	 */
 	public function onOutputPageRenderCategoryLink(
 		OutputPage $outputPage,
 		ProperPageIdentity $categoryTitle,
@@ -238,11 +222,9 @@ class Hooks implements
 
 	/**
 	 * Get exported data for the "ext.categoryTree" ResourceLoader module.
+	 * Data to be serialised and returned as data.json
 	 *
 	 * @internal For use in extension.json only.
-	 * @param RL\Context $context
-	 * @param Config $config
-	 * @return array Data to be serialised as data.json
 	 */
 	public static function getDataForJs( RL\Context $context, Config $config ): array {
 		// Look, this is pretty bad but CategoryTree is just whacky, it needs to be rewritten
@@ -296,14 +278,7 @@ class Hooks implements
 		}
 	}
 
-	/**
-	 * @param IContextSource $context
-	 * @param string $type
-	 * @param PageReference $page
-	 * @param string|null $html
-	 * @param string|null &$link
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function onCategoryViewerGenerateLink(
 		IContextSource $context,
 		string $type,
