@@ -1,12 +1,15 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"categorytree": "ونکیاں دا شجرہ",
 	"categorytree-portlet": "ونکیاں",
 	"categorytree-legend": "ونکیاں دا شجرہ ݙکھاؤ",
+	"categorytree-desc": "[[Special:CategoryTree|زمرہ ڈھانچے]] وچ متحرک طور تے ون٘ڄو",
+	"categorytree-header": "اوندے مواد کوں درخت ڈھانچے دے طور ݙیکھݨ کیتے زمرے دا ناں لکھو۔ (JavaScript لوڑھی ہے۔)",
 	"categorytree-category": "ونکی",
 	"categorytree-go": "لین ݙکھاؤ",
 	"categorytree-parents": "والدین",
@@ -27,5 +30,7 @@
 	"categorytree-no-subcategories": "کوئی ذیلی ونکی کائنی",
 	"categorytree-no-parent-categories": "کوئی پیرنٹ کیٹیگریاں کائنی",
 	"categorytree-no-pages": "کوئی ورقہ یا ذیلی زمرے کائنی",
-	"categorytree-error": "ڈیٹا لوڈ کرݨ وچ رپھڑ۔"
+	"categorytree-not-found": "زمرہ <i>$1</i> کائنی لبھیا",
+	"categorytree-error": "ڈیٹا لوڈ کرݨ وچ رپھڑ۔",
+	"categorytree-retry": "مہربانی کر تے ہک پل انتظار کرو تے ولا کوشش کرو۔"
 }
