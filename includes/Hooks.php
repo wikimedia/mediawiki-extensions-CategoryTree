@@ -175,11 +175,9 @@ class Hooks implements
 			$parserOutput->addModuleStyles( [ 'ext.categoryTree.styles' ] );
 			$parserOutput->addModules( [ 'ext.categoryTree' ] );
 
-			$disableCache = $this->config->get( 'CategoryTreeDisableCache' );
-			if ( $disableCache === true ) {
-				$parserOutput->updateCacheExpiry( 0, self::PARSE_SOURCE );
-			} elseif ( is_int( $disableCache ) ) {
-				$parserOutput->updateCacheExpiry( $disableCache, self::PARSE_SOURCE );
+			$title = CategoryTree::makeTitle( $cat ?? '' );
+			if ( $title ) {
+				$parserOutput->addExistenceDependency( $title );
 			}
 		}
 
@@ -192,7 +190,19 @@ class Hooks implements
 
 		$depth = $ct->optionManager->capDepth( $depthArg );
 
-		return $ct->getTag( $cat ?? '', $hideroot, $attr, $depth );
+		$html = $ct->getTag( $cat ?? '', $hideroot, $attr, $depth );
+
+		// JavaScript fetches the members of a collapsed tree, so caching the page doesn't make them stale.
+		if ( $parser && $ct->htmlIncludesMembership() ) {
+			$disableCache = $this->config->get( 'CategoryTreeDisableCache' );
+			if ( $disableCache === true ) {
+				$parser->getOutput()->updateCacheExpiry( 0, self::PARSE_SOURCE );
+			} elseif ( is_int( $disableCache ) ) {
+				$parser->getOutput()->updateCacheExpiry( $disableCache, self::PARSE_SOURCE );
+			}
+		}
+
+		return $html;
 	}
 
 	/**

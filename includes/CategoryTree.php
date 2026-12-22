@@ -46,6 +46,8 @@ use Wikimedia\Rdbms\IConnectionProvider;
 class CategoryTree {
 	public readonly OptionManager $optionManager;
 
+	private bool $htmlIncludesMembership = false;
+
 	public function __construct(
 		array $options,
 		private readonly Config $config,
@@ -64,6 +66,11 @@ class CategoryTree {
 		# Add the modules
 		$outputPage->addModuleStyles( 'ext.categoryTree.styles' );
 		$outputPage->addModules( 'ext.categoryTree' );
+	}
+
+	/** Whether the HTML has category members, parents, or counts, or shows that a category is empty. */
+	public function htmlIncludesMembership(): bool {
+		return $this->htmlIncludesMembership;
 	}
 
 	/**
@@ -116,6 +123,8 @@ class CategoryTree {
 			// Non-categories can't have children. :)
 			return '';
 		}
+
+		$this->htmlIncludesMembership = true;
 
 		$dbr = $this->dbProvider->getReplicaDatabase();
 		$categoryLinksDbr = $this->dbProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
@@ -371,6 +380,8 @@ class CategoryTree {
 				}
 			}
 			if ( $count === 0 ) {
+				// Adding a member to an empty category adds the toggle.
+				$this->htmlIncludesMembership = true;
 				$bullet = '';
 				$attr['class'] = 'CategoryTreeEmptyBullet';
 			} else {
@@ -398,6 +409,7 @@ class CategoryTree {
 		$s .= $link;
 
 		if ( $count !== false && $this->optionManager->getOption( 'showcount' ) ) {
+			$this->htmlIncludesMembership = true;
 			$s .= self::createCountString( RequestContext::getMain(), $cat, $count );
 		}
 
