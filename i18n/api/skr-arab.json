@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-categorytree-summary": "CategoryTree ایکسٹینشن کیتے اندرونی ماڈیول۔",
+	"apihelp-categorytree-param-category": "زمرہ نیم سپیس وچ عنوان، جے سابقہ ݙتا ونڄے تاں ایندے تے دھیان کائنی ݙتا ویسی۔",
+	"apihelp-categorytree-param-options": "CategoryTree کنسٹرکٹر کیتے آپشن JSON آبجیکٹ دے طور تے۔ <var>depth</var> آپشن بطور ڈیفالٹ <var>0</var> ہوندا ہے۔ <var>showcount</var> آپشن بطور ڈیفالٹ <var>true</var> ہوندا ہے۔ <var>mode</var> آپشن بطور ڈیفالٹ <var>categories</var> ہوندا ہے، جیڑھا صرف زمرے ݙکھیندا ہے۔ ٻئے موڈ <var>pages</var> (صفحے اتے زمرے ݙکھیندا ہے) اتے <var>all</var> (سارے صفحے، فائلاں دے علاوہ، ݙکھیندا ہے) ہن۔ <var>namespace</var> آپشن نیم سپیس ID دے طور تے ݙتا ونڄ سڳدا ہے۔",
+	"apierror-categorytree-invalidjson": "آپشن درست JSON آبجیکٹ ہووݨے چاہیدن۔",
+	"apierror-categorytree-invalidjson-option": "آپشن \"$1\" وچ غلط قدر ہے۔"
+}
