@@ -123,25 +123,26 @@ class ApiCategoryTree extends ApiBase {
 	private function getHTML( CategoryTree $ct, Title $title, int $depth ): string {
 		$langConv = $this->languageConverterFactory->getLanguageConverter();
 
-		return $this->wanCache->getWithSetCallback(
-			$this->wanCache->makeKey(
+		$callback = static fn () => $ct->renderChildren( $title, $depth );
+		$lastModifiedCallback = function () {
+			$timestamp = $this->getConditionalRequestData( 'last-modified' );
+
+			return $timestamp ? wfTimestamp( TS_UNIX, $timestamp ) : null;
+		};
+
+		return $this->wanCache->buildGetWithSetCallback()
+			->key(
 				'categorytree-html-ajax',
 				md5( $title->getDBkey() ),
 				md5( $ct->optionManager->getOptionsAsCacheKey( $depth ) ),
 				$this->getLanguage()->getCode(),
 				$langConv->getExtraHashOptions(),
 				$this->getConfig()->get( MainConfigNames::RenderHashAppend )
-			),
-			$this->wanCache::TTL_DAY,
-			static fn () => $ct->renderChildren( $title, $depth ),
-			[
-				'touchedCallback' => function () {
-					$timestamp = $this->getConditionalRequestData( 'last-modified' );
-
-					return $timestamp ? wfTimestamp( TS_UNIX, $timestamp ) : null;
-				}
-			]
-		);
+			)
+			->keepForADay()
+			->lastModifiedCallback( $lastModifiedCallback )
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
