@@ -28,7 +28,7 @@ use MediaWiki\Category\Category;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Context\RequestContext;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Extension\Translate\PageTranslation\TranslatablePage;
 use MediaWiki\Html\Html;
 use MediaWiki\Language\Language;
@@ -127,7 +127,7 @@ class CategoryTree {
 		$this->htmlIncludesMembership = true;
 
 		$dbr = $this->dbProvider->getReplicaDatabase();
-		$categoryLinksDbr = $this->dbProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$categoryLinksDbr = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS );
 
 		$inverse = $this->optionManager->isInverse();
 		$mode = $this->optionManager->getOption( 'mode' );
@@ -271,7 +271,7 @@ class CategoryTree {
 	 * Returns a string with an HTML representation of the parents of the given category.
 	 */
 	public function renderParents( Title $title ): string {
-		$dbr = $this->dbProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS );
 
 		$res = $dbr->newSelectQueryBuilder()
 			->select( [ 'lt_title' ] )
