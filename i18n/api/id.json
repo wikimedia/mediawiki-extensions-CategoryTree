@@ -6,11 +6,13 @@
 			"Diki Ananta",
 			"Jack Phoenix",
 			"Rachmat04",
-			"Sumbukompor"
+			"Sumbukompor",
+			"Rafka Aditia"
 		]
 	},
 	"apihelp-categorytree-summary": "Modul internal untuk ekstensi CategoryTree.",
 	"apihelp-categorytree-param-category": "Judul di ruang nama kategori, awalan akan diabaikan jika ada.",
 	"apihelp-categorytree-param-options": "Opsi untuk pembangun CategoryTree sebagai sebuah objek JSON. Opsi <var>depth</var> (kedalaman) baku menjadi <kbd>1</kbd>.",
-	"apierror-categorytree-invalidjson": "Pilihannya haruslah sebuah objek JSON yang valid."
+	"apierror-categorytree-invalidjson": "Pilihannya haruslah sebuah objek JSON yang valid.",
+	"apierror-categorytree-invalidjson-option": "Opsi \"$1\" berisi nilai yang tidak sah."
 }
