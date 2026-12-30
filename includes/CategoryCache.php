@@ -21,7 +21,7 @@
 namespace MediaWiki\Extension\CategoryTree;
 
 use MediaWiki\Category\Category;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\IResultWrapper;
 
